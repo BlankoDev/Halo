@@ -125,7 +125,7 @@ let variable1: Integer
 
 2. **Returning local variables**:
 ```halo
-func test() -> Integer {
+function test() -> Integer {
     let variable: Integer = 10
     return variable    # Returns a copy to avoid stack reference issues
 }
