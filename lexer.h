@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-const char NEW_LINE = '\n';
+const char NEW_LINE_CHAR = '\n';
 
 enum TokenType {
     UNKNOWN,
@@ -57,6 +57,7 @@ enum TokenType {
     
     // specials
     IDENTIFIER = 90,
+    NEWLINE,
     TEOF
 };
 
@@ -83,7 +84,6 @@ struct Token {
     struct TokenSlice raw;
     struct TokenPosition position;
     union TokenValue value;
-    bool newline;
 };
 
 typedef enum TokenType TokenType;
@@ -103,6 +103,8 @@ typedef struct Lexer Lexer;
 
 Lexer lexerCreate(char *buffer);
 
+void lexerStep(Lexer *lexer, int size);
 
+void lexerWalk(Lexer *lexer, int size);
 
 #endif
