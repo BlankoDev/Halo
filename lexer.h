@@ -92,19 +92,19 @@ typedef struct TokenPosition TokenPosition;
 typedef union TokenValue TokenValue;
 typedef struct Token Token;
 
-bool tokenTypeIsUnknown(TokenType type);
-bool tokenTypeIsKeyword(TokenType type);
-bool tokenTypeIsOperator(TokenType type);
-bool tokenTypeIsDelimiter(TokenType type);
-bool tokenTypeIsLiteral(TokenType type);
-bool tokenTypeIsSpecial(TokenType type);
+bool token_type_is_unknown(TokenType type);
+bool token_type_is_keyword(TokenType type);
+bool token_type_is_operator(TokenType type);
+bool token_type_is_delimiter(TokenType type);
+bool token_type_is_literal(TokenType type);
+bool token_type_is_special(TokenType type);
 
 typedef struct Lexer Lexer;
 
-Lexer lexerCreate(char *buffer);
+Lexer lexer_create(char *buffer);
 
-void lexerStep(Lexer *lexer, int size);
+void lexer_step(Lexer *lexer, int size);
 
-void lexerWalk(Lexer *lexer, int size);
+void lexer_walk(Lexer *lexer, int size);
 
 #endif
