@@ -2,21 +2,21 @@
 
 const char ZERO_CHAR = '0';
 
-int64_t tokenSliceToInt(TokenSlice slice) {
+int64_t token_slice_to_int(TokenSlice slice) {
     int64_t output = 0;
     for (size_t index = 0; index < slice.len; ++index)
         output = output * 10 + (slice.value[index] - ZERO_CHAR);
     return output;
 }
 
-double floatParseInt(TokenSlice *slice, size_t *index) {
+double float_parse_int(TokenSlice *slice, size_t *index) {
     double output = 0.0;
     for (; slice->value[*index] != '.'; ++*index)
         output = output * 10.0 + (slice->value[*index] - ZERO_CHAR);
     return output;
 }
 
-double floatParceFrac(TokenSlice *slice, size_t *index, double parsed) {
+double float_parce_frac(TokenSlice *slice, size_t *index, double parsed) {
     double scale = 0.1;
     double output = parsed;
     for (; index < slice->len; ++*index) {
@@ -26,13 +26,13 @@ double floatParceFrac(TokenSlice *slice, size_t *index, double parsed) {
     return output;
 }
 
-double tokenSliceToFloat(TokenSlice slice) {
+double token_slice_to_float(TokenSlice slice) {
     size_t index = 0;
-    double output = floatParseInt(&slice, &index);
-    output = floatParceFrac(&slice, &index, output);
+    double output = float_parse_int(&slice, &index);
+    output = float_parce_frac(&slice, &index, output);
     return output;
 }
 
-bool rawToBool(TokenSlice raw) { return raw.value[0] == 't'; }
+bool raw_to_bool(TokenSlice raw) { return raw.value[0] == 't'; }
 
-char rawToChar(TokenSlice raw) { return raw.value[1]; }
+char raw_to_char(TokenSlice raw) { return raw.value[1]; }
