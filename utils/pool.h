@@ -16,4 +16,6 @@ Slice slice_create(Bucket *bucket, const char *value, size_t size);
 
 Pool pool_create(size_t buckets_size);
 
+void pool_destroy(Pool *pool);
+
 #endif

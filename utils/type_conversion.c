@@ -1,4 +1,5 @@
 #include "../lexer.h"
+#include <stdlib.h>
 
 const char ZERO_CHAR = '0';
 
@@ -36,3 +37,11 @@ double token_slice_to_float(TokenSlice slice) {
 bool raw_to_bool(TokenSlice raw) { return raw.value[0] == 't'; }
 
 char raw_to_char(TokenSlice raw) { return raw.value[1]; }
+
+TokenSlice raw_to_string(TokenSlice raw) { // TODO
+    TokenSlice slice;
+    slice.len = raw.len - 2;
+    slice.value = malloc(slice.len);
+    memcpy(slice.value, raw.value, slice.len);
+    return slice;
+}
