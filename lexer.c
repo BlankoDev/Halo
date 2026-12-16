@@ -1,5 +1,6 @@
 #include "lexer.h"
 #include "utils/type_conversion.c"
+#include "lexicon.h"
 #include <string.h>
 
 const char WHITESPACES_CHARS[] = "\t\r ";
@@ -81,20 +82,25 @@ Token lexer_create_token(Lexer *lexer, TokenType type) {
     return token;
 }
 
-bool lexer_check_keywords(Lexer *lexer) {
+bool lexer_check_lexicon(Lexer *lexer) {
+    const LexiconBranch *branch = &LEXICON[*lexer->current];
+    for (size_t idx = 0; idx < branch->entry_count; ++idx) {
+        // TO DO
+    }
+}
+
+bool lexer_check_literals(Lexer *lexer) {
     // TODO
 }
 
-bool lexer_check_delimiters(Lexer *lexer) {
+bool lexer_check_specials(Lexer *lexer) {
     // TODO
 }
 
 void lexer_run(Lexer *lexer){
     while (*lexer->current != '\0') {
-        if ( lexer_check_operators(lexer)  ) continue;
-        if ( lexer_check_delimiters(lexer) ) continue;
+        if ( lexer_check_lexicon(lexer)  ) continue;
         if ( lexer_check_literals(lexer)   ) continue;
         if ( lexer_check_specials(lexer)   ) continue;
-        if ( lexer_check_keywords(lexer)   ) continue;
     }
 }
