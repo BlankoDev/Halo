@@ -1,8 +1,9 @@
 #include "lexicon.h"
 #include "lexer.h"
+#include <string.h>
 
 #define ARRAY_LEN(array) (sizeof(array) / sizeof((array)[0]))
-#define ENTRY(token, string)  { (token), (string) }
+#define ENTRY(token, string)  { (token), (string), (strlen(string)) }
 
 #define BRANCH(...)  { (const LexiconEntry[]) { __VA_ARGS__ }, ARRAY_LEN(((const LexiconEntry[]) { __VA_ARGS__ })) }
 
@@ -25,6 +26,7 @@ const LexiconBranch LEXICON[LEXICON_BRANCH_SIZE] = {
 /* t */    [116] = BRANCH( ENTRY(TOKEN_TEMPLATE, "template") ),
 /* w */    [119] = BRANCH( ENTRY(TOKEN_WHILE, "while") ),
 /* y */    [121] = BRANCH( ENTRY(TOKEN_YIELD, "yield") ),
+/* z */    [122] = BRANCH( ENTRY(TOKEN_ZERO, "zero") ),
 /* ! */    [33] = BRANCH( ENTRY(TOKEN_NEQUAL, "!=") ),
 /* % */    [37] = BRANCH( ENTRY(TOKEN_MOD, "%") ),
 /* & */    [38] = BRANCH( ENTRY(TOKEN_BAND, "&") ),

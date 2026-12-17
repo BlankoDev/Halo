@@ -1,5 +1,6 @@
 #include "../lexer.h"
 #include <stdlib.h>
+#include <string.h>
 
 const char ZERO_CHAR = '0';
 
@@ -20,7 +21,7 @@ double float_parse_int(TokenSlice *slice, size_t *index) {
 double float_parce_frac(TokenSlice *slice, size_t *index, double parsed) {
     double scale = 0.1;
     double output = parsed;
-    for (; index < slice->len; ++*index) {
+    for (; *index < slice->len; ++*index) {
         output += (slice->value[*index] - ZERO_CHAR) * scale;
         scale *= 0.1;
     }
@@ -36,12 +37,12 @@ double token_slice_to_float(TokenSlice slice) {
 
 bool raw_to_bool(TokenSlice raw) { return raw.value[0] == 't'; }
 
-char raw_to_char(TokenSlice raw) { return raw.value[1]; }
+char raw_to_char(TokenSlice raw) { return raw.value[1]; } // TODO: implement escapes
 
-TokenSlice raw_to_string(TokenSlice raw) { // TODO
+TokenSlice raw_to_string(TokenSlice raw) { // TODO: implement escapes
     TokenSlice slice;
     slice.len = raw.len - 2;
-    slice.value = malloc(slice.len);
-    memcpy(slice.value, raw.value, slice.len);
-    return slice;
+    if (slice.len == 0) slice.value = NULL;
+    else slice.value = safe_allocate(slice.len);
+    memcpy(slice.value, raw.value + 1, slice.len);
 }

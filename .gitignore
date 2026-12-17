@@ -1,3 +1,6 @@
 *script*
 *test*
 .vscode
+/build/
+.clang-format
+.DS_store

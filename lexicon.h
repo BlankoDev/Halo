@@ -15,12 +15,13 @@
 struct LexiconEntry {
     TokenType token;
     const char *spelling;
-} LexiconEntry;
+    size_t spelling_size;
+};
 
 struct LexiconBranch {
     const struct LexiconEntry *entries;
     size_t entry_count;
-} LexiconBranch;
+};
 
 /* The lexicon: dispatch table indexed by leading character. */
 extern const struct LexiconBranch LEXICON[];
