@@ -40,7 +40,3 @@ These conventions apply to all C code in the repository.
 - Names must be written in full words. Abbreviate only for widely recognized short forms (e.g. `len`, `str`, `buf`, `idx`). When in doubt, spell it out.
 
 **Clean code:** Keep functions small, and — more importantly — make each function do exactly one thing. Prefer several small functions over one large function that does the same work.
-
----
-
-Two notes: I made the status note a blockquote so it's visually distinct from the permanent rules, and I dropped the `-Werror`/warning rule and the test/commit-message guidance entirely, since they belong with the build system and CI that don't exist yet. When the compiler becomes buildable, that's the point to add back the compilation, testing, and commit-message sections.
