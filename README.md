@@ -11,8 +11,8 @@ Halo is a statically-typed, high-level programming language that emphasizes code
     - lexer  [99%]
     - parser [0%]
     - LLVM IR builder [0%]
- - package mamanger [0%]
- - C header converter [0%]
+ - package mananger [0%]
+ - C/C++ header converter [0%]
  - standard libraires [0%]
 
 ## Contributions rules
