@@ -4,7 +4,16 @@
 
 Halo is a statically-typed, high-level programming language that emphasizes code clarity, purity, and strict conventions. The language draws inspiration from Python (for readability), C/C++ (for performance and structure), and modern languages (for safety features).
 
-> **Project status:** Halo is a work in progress and the repository is currently private. The compiler is not yet functional — the lexer is not finished, and the codebase currently contains only helper functions and data structures. There is no build system or CI yet, since there is nothing testable at this stage. The rules below are recorded now so they are not forgotten when the repository becomes public.
+> **Project status:** Halo is a work in progress. The compiler is not yet functional. Contribution are closed until the compiler is fully done.
+
+## Progress
+ - compiler [33%]
+    - lexer  [99%]
+    - parser [0%]
+    - LLVM IR builder [0%]
+ - package mamanger [0%]
+ - C header converter [0%]
+ - standard libraires [0%]
 
 ## Contributions rules
 
