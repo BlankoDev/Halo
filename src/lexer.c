@@ -25,7 +25,7 @@ const size_t LITERAL_TRUE_LEN = 4;
 const char LITERAL_FALSE[] = "false";
 const size_t LITERAL_FALSE_LEN = 5;
 
-bool is_whitespace(char character) { return index(WHITESPACES_CHARS, character) != NULL; }
+bool is_whitespace(char character) { return strchr(WHITESPACES_CHARS, character) == NULL; }
 
 bool token_type_is_unknown(TokenType type) { return type == TOKEN_UNKNOWN; }
 bool token_type_is_keyword(TokenType type) { return 10 <= type && type < 50; }
