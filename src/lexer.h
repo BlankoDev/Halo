@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-extern const char NEWLINE_CHAR = '\n';
+extern const char NEWLINE_CHAR;
 
 enum TokenType {
   TOKEN_UNKNOWN,

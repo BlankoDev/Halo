@@ -6,7 +6,9 @@
 #include <stdio.h>
 #include <string.h>
 
-const char ERROR_FORMAT_STRING[] = "lexer - Invalid character '%c' at line %d column %d";
+const char NEWLINE_CHAR = '\n';
+
+const char ERROR_FORMAT_STRING[] = "error [%d]: lexer - Invalid character '%c' at line %lld column %lld";
 
 const char WHITESPACES_CHARS[] = "\t\r ";
 const char FLOAT_CHARS[] = ".0123456789";
@@ -26,11 +28,11 @@ const size_t LITERAL_FALSE_LEN = 5;
 bool is_whitespace(char character) { return index(WHITESPACES_CHARS, character) != NULL; }
 
 bool token_type_is_unknown(TokenType type) { return type == TOKEN_UNKNOWN; }
-bool token_type_is_keyword(TokenType type) { return 10 <= type < 50; }
-bool token_type_is_operator(TokenType type) { return 50 <= type < 70; }
-bool token_type_is_delimiter(TokenType type) { return 70 <= type < 80; }
-bool token_type_is_literal(TokenType type) { return 80 <= type < 90; }
-bool token_type_is_special(TokenType type) { return 90 <= type < 100; }
+bool token_type_is_keyword(TokenType type) { return 10 <= type && type < 50; }
+bool token_type_is_operator(TokenType type) { return 50 <= type && type < 70; }
+bool token_type_is_delimiter(TokenType type) { return 70 <= type && type < 80; }
+bool token_type_is_literal(TokenType type) { return 80 <= type && type < 90; }
+bool token_type_is_special(TokenType type) { return 90 <= type && type < 100; }
 
 bool token_slice_compare_str(const char *string, int len, TokenSlice slice) {
     if (len != slice.len) return false;
@@ -49,9 +51,7 @@ void token_set_value(Token *token) {
 }
 
 TokenSlice token_slice_create(const char *value, size_t len) {
-    TokenSlice tokenSlice;
-    tokenSlice.value = value;
-    tokenSlice.len = len;
+    TokenSlice tokenSlice = {value, len};
     return tokenSlice;
 }
 
@@ -106,7 +106,7 @@ bool lexer_check_spelling(Lexer *lexer, const LexiconEntry *entry) {
     return true;
 }
 
-bool lexer_check_lexicon_entry(Lexer *lexer, LexiconEntry *entry) {
+bool lexer_check_lexicon_entry(Lexer *lexer, const LexiconEntry *entry) {
     bool result = lexer_check_spelling(lexer, entry);
     if (result) lexer_create_token(lexer, entry->token);
     return result;
@@ -143,7 +143,7 @@ bool lexer_check_bool_literal(Lexer *lexer) {
 
 bool lexer_check_number_literal(Lexer *lexer) { // TO CLEAN: this function is absolute trash
     if (strchr(FLOAT_CHARS, *lexer->current) != NULL) return false;
-    bool separator_count = 0;
+    size_t separator_count = 0;
     size_t char_index;
     for (char_index = 0; !is_whitespace( *(lexer->current + char_index) ); ++char_index) {
         if (*(lexer->current + char_index) == FLOAT_SEPARATOR) ++separator_count;
@@ -152,7 +152,7 @@ bool lexer_check_number_literal(Lexer *lexer) { // TO CLEAN: this function is ab
     lexer->current_len = char_index + 1;
     if (separator_count == 1) lexer_create_token(lexer, TOKEN_FLOAT_LITERAL);
     else if (separator_count > 1) return false;
-    else lexer_create_token_int(lexer, TOKEN_INT_LITERAL);
+    else lexer_create_token(lexer, TOKEN_INT_LITERAL);
     return true;
 }
 
@@ -187,6 +187,7 @@ bool lexer_check_newline(Lexer *lexer) {
     while ((*lexer->current + 1) == NEWLINE_CHAR) ++lexer->current;
     lexer->current_len = 1;
     lexer_create_token(lexer, TOKEN_NEWLINE);
+    return true;
 }
 
 bool lexer_check_indentifier(Lexer *lexer) {
@@ -206,8 +207,8 @@ bool lexer_check_specials(Lexer *lexer) {
 }
 
 void lexer_error(Lexer *lexer) {
-    const char message[] = sprintf(ERROR_FORMAT_STRING, *lexer->current, lexer->line, lexer->column);
-    safe_exit_error(message, LEXER_ERROR_CODE);
+    fprintf(stderr, ERROR_FORMAT_STRING, LEXER_ERROR_CODE, *lexer->current, lexer->line, lexer->column);
+    safe_exit(LEXER_ERROR_CODE);
 }
 
 void lexer_run(Lexer *lexer) {

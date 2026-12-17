@@ -42,7 +42,10 @@ char raw_to_char(TokenSlice raw) { return raw.value[1]; } // TODO: implement esc
 TokenSlice raw_to_string(TokenSlice raw) { // TODO: implement escapes
     TokenSlice slice;
     slice.len = raw.len - 2;
-    if (slice.len == 0) slice.value = NULL;
-    else slice.value = safe_allocate(slice.len);
-    memcpy(slice.value, raw.value + 1, slice.len);
+    char *value;
+    if (slice.len == 0) value = NULL;
+    else value = safe_allocate(slice.len);
+    if (value != NULL) memcpy(value, raw.value + 1, slice.len);
+    slice.value = value;
+    return slice;
 }
