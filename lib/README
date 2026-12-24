@@ -1,4 +1,3 @@
-Currently, libsafemem.a is compiled for linux for the x86_64 arch.
-If you want to use it on macOS, windows or somthing else, you shoud get the sources at https://github.com/BlankoDev/secure_mem and compile it yourself (use `make release PIC=yes`).
-Note : I am still learning how to use Cmake and manage bigger projects in C. So it is not impossible that what I am doing right now is wrong.
-       if that's the case, I'd be happy to get advices on the "discussions" tab of the repo.
+Currently, libsafemem.a is compiled for Linux x86_64 and Darwin (MacOS) arm64
+If you want to use it on somthing else, you shoud get the sources at https://github.com/BlankoDev/secure_mem and compile it yourself, and place `libsafemem.a` in `lib/<System>/<arch>`. Don't forget to use Position independent code (use `make release PIC=yes`).
+> **Note** : I am still learning how to use Cmake and manage bigger projects in C. So it is not impossible that what I am doing right now is wrong. If that's the case, I'd be happy to get advices on the "discussions" tab of the repo.
